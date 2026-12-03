@@ -44,27 +44,110 @@ os.system("cls")
 #                 решту замінити на *, приклад 1234********7896
 #
 
-bad_passwords = [
-    "1234 5678 9012 3456",  # ОК
-    " 4444-3333-2222-1111",  # OK
-    "abcd efgh ijkl mnop",  # wrong
-    "000011112222333",  # wrong(15 цифр)
-    "9999-8888-7777-6666",  # OK
-    "1111 2222 3333 4444 extra",  # wrong(є літери)
-    "5555-6666-7777-8888",  # OK
-]
+# bad_passwords = [
+#     "1234 5678 9012 3456",  # ОК
+#     " 4444-3333-2222-1111",  # OK
+#     "abcd efgh ijkl mnop",  # wrong
+#     "000011112222333",  # wrong(15 цифр)
+#     "9999-8888-7777-6666",  # OK
+#     "1111 2222 3333 4444 extra",  # wrong(є літери)
+#     "5555-6666-7777-8888",  # OK
+# ]
 
-hidden_passwords = []
+# hidden_passwords = []
 
-for password in bad_passwords:
-    password = password.strip()
+# for password in bad_passwords:
+#     password = password.replace(" ", "")
+#     password = password.replace("-", "")
 
-    if password.isalpha():
-        bad_passwords.remove(password)
+#     if password.isdigit() and len(password) == 16:
+#         password = password[:4] + ("*" * 8) + password[-4:]
+#         hidden_passwords.append(password)
 
-    if len(password) != 16:
-        bad_passwords.remove(password)
+# print(hidden_passwords)
 
-    if "-" in password:
-        index = password.index("-")
-        index = " "
+# ------------------------------------------------------------------------------------------------
+
+# Завдання 3
+#
+#  Створіть систему з роботою даними студентів. Кожен
+# студент має: ім’я, прізвище, вік, спеціальність, та список
+# оцінок
+#
+# Додайте такий функціонал:
+#
+# 1. додати нового студента
+# 2. переглянути всіх студентів
+# 3. знайти студента за прізвищем
+# 4. додати оцінку студенту
+# 5. показати середній бал студента
+# 6. видалити студента
+# 7. вихід
+
+students = []
+names = []
+surnames = []
+ages = []
+specialties = []
+grades_list = []
+
+while True:
+    print(
+        "\nФУНКЦІЇ \n1. додати нового студента \n2. переглянути всіх студентів \n3. знайти студента за прізвищем \
+          \n4. додати оцінку студенту \n5. показати середній бал студента \n6. видалити студента \n7. вихід"
+    )
+
+    function = int(input("Виберіть функцію з меню: "))
+
+    if function == 7:
+        print("Завершення програми")
+        break
+
+    if function == 1:
+        name = input("Введіть ім'я студента: ")
+        if name.isalpha():
+            names.append(name)
+        else:
+            print("Ім'я введенне неправильно, спробуйте ще раз")
+            continue
+
+        surname = input("Введіть прізвище студента: ")
+        if surname.isalpha():
+            surnames.append(surname)
+        else:
+            print("Прізвище введенне неправильно, спробуйте ще раз")
+            continue
+
+        age = int(input("Введіть вік студента: "))
+        if age > 0:
+            ages.append(age)
+        else:
+            print("Введенний неправильний вік, спробуйте ще раз")
+            continue
+
+        specialty = input("Введіть спеціальність студента: ")
+        specialties.append(specialty)
+
+        grades = input("Введіть оцінки студента (через пробіл): ")
+        grades = grades.split()
+        grades_digit = []
+
+        for grade in grades:
+            grade = int(grade)
+            grades_digit.append(grade)
+
+        grades_list.append(grades_digit)
+
+        new_student = []
+
+        new_student.append(name)
+        new_student.append(surname)
+        new_student.append(age)
+        new_student.append(specialty)
+        new_student.append(grades_digit)
+
+        students.append(new_student)
+
+    if function == 2:
+        for i, student in enumerate(students):
+            print(f"Судент {i + 1} -- {student}")
