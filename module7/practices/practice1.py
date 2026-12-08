@@ -149,10 +149,101 @@ os.system("cls")
 # робити лінію горизонтальною
 
 
-def make_line(length, symbol, is_horizontal):
-    if not is_horizontal:
-        for _ in range(length):
-            print(symbol)
+# def make_line(length, symbol, is_horizontal):
+#     if not is_horizontal:
+#         for _ in range(length):
+#             print(symbol)
+
+#     else:
+#         print(symbol * length)
+
+# number = int(input("Скільки символів: "))
+# symbol = input("Який символ: ")
+# is_horizontal = input("Горизонтально чи вертикально: ")
+
+# if is_horizontal.lower() == "горизонтально":
+#     is_horizontal = True
+# elif is_horizontal.lower() == "вертикально":
+#     is_horizontal = False
+
+# make_line(number, symbol, is_horizontal)
+
+# -----------------------------------------------------------------------------
+
+# Завдання 6
+#
+#  У кінотеатрі діє акція, при купівлі від 4 квитків
+# знижка 10%
+#
+#  У кінотеатрі також є 2 види квитків:
+# ● звичайний – 150 грн
+# ● VIP – 250 грн
+#
+# Напишіть функцію яка повертає вартість замовлення
+#
+# Параметри:
+# ● int – кількість квитків
+# ● str – тип квитків(звичайний або VIP)
+#
+# Результат: float, вартість покупки
+#
+# З допомогою цієї функції(та можливо функцій з
+# попередніх завдань) напишіть програму
+#
+# Програма має такі опції
+# 1. показати ціни на квитки
+# 2. купити квитки
+# 3. вихід
+#
+# Користувач обирає варіант з меню поки не натисне
+# вихід
+#
+# За потреби можете написати додаткові функції
+
+
+def buy_tickets(amount, ticket_type):
+    if ticket_type == "VIP":
+        ticket_price = 250
+
+    elif ticket_type == "звичайний":
+        ticket_price = 150
 
     else:
-        print(symbol * length)
+        print("Невідомий тип квитка")
+        return 0
+
+    total = ticket_price * amount
+
+    if amount >= 4:
+        print("Зараховано знижку!")
+        total -= total * (10 / 100)
+
+    elif amount <= 0:
+        print("Неправильна кількість!")
+        return 0
+
+    return total
+
+
+while True:
+    print("\n1. показати ціни на квитки \n2. купити квитки \n3. вихід")
+    choise = int(input("Виберіть опцію: "))
+
+    if choise == 3:
+        print("До побачення!")
+        break
+
+    if choise == 1:
+        print("ЦІНИ")
+        print("звичайний - 150 грн \nVIP -- 250 грн")
+
+    if choise == 2:
+        ticket_type = input("\nЯкий тип квитків бажаєте? --")
+        amount = int(input("Скільки квитків? --"))
+
+        total = buy_tickets(amount, ticket_type)
+        break
+
+print(f"\nЦе коштуватиме -- {total}")
+
+# ---------------------------------------------------------------------------------------
