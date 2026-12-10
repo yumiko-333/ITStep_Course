@@ -135,37 +135,87 @@ os.system("cls")
 
 
 def show_options():
-    pass
+    print(
+        "\n1. показати плейлист \n2. додати пісню(в кінець списку) \n3. видалити пісню за назвою \
+          \n4. знайти пісню за частиною назви \n5. перемішати плейлист \n6. вихід"
+    )
 
 
-def show_playlist(playlist):
-    pass
+def show_playlist(playlist: list[str]) -> None:
+    if not playlist:
+        print("Ваш плейлист порожній!")
+    else:
+        print(f"Ваш плейлист: \n{playlist}")
 
 
-def get_song():
-    pass
+def get_song() -> str:
+    song = input("Введіть назву пісні -- ").lower()
+
+    return song
 
 
-def add_song(playlist, song):
-    pass
+def add_song(playlist: list[str], song: str) -> list[str]:
+    if song in playlist:
+        print("Пісня вже у плейлисті")
+    else:
+        playlist.append(song)
+
+    return playlist
 
 
-def remove_song(playlist, song):
-    pass
+def remove_song(playlist: list[str], song: str) -> list[str]:
+    if song not in playlist:
+        print("Такої пісні у плейлисті немає")
+    else:
+        playlist.remove(song)
+
+    return playlist
 
 
-def find_songs(playlist, part):
-    pass
+def find_songs(playlist: list[str], part: str) -> None:
+    for song in playlist:
+        if part in song:
+            print(f"Пісню знайдено! Назва -- {song}")
 
 
-def shuffle_playlist(playlist):
-    """Перемішує плейлист на місці."""
-    random.shuffle(playlist)
-    print("Плейлист перемішано")
+def shuffle_playlist(playlist: list[str]) -> list[str]:
+    if playlist:
+        random.shuffle(playlist)
+        print("Плейлист перемішано")
+        print(playlist)
+    else:
+        print("Плейлист порожній")
+
+    return playlist
 
 
 playlist = []
 
 while True:
     show_options()
-    choice = input("Оберіть опцію: ").strip()
+    choice = int(input("Оберіть опцію: "))
+
+    if choice == 1:
+        show_playlist(playlist)
+
+    elif choice == 2:
+        song = input("Введіть назву пісні для додавання -- ").lower()
+        add_song(playlist, song)
+
+    elif choice == 3:
+        song = input("Введіть назву пісні для видалення --").lower()
+        remove_song(playlist, song)
+
+    elif choice == 4:
+        part = input("Введіть частину назви пісні -- ")
+        find_songs(playlist, part)
+
+    elif choice == 5:
+        shuffle_playlist(playlist)
+
+    elif choice == 6:
+        print("Програму закінчено!")
+        break
+
+    else:
+        print("Не зрозуміла команда, спробуйте ще раз")
