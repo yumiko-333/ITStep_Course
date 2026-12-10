@@ -134,10 +134,10 @@ os.system("cls")
 #             про це
 
 
-def show_options():
+def show_options() -> None:
     print(
         "\n1. показати плейлист \n2. додати пісню(в кінець списку) \n3. видалити пісню за назвою \
-          \n4. знайти пісню за частиною назви \n5. перемішати плейлист \n6. вихід"
+          \n4. знайти пісню за частиною назви \n5. перемішати плейлист \n6. вихід \n7. показати в алфавітному порядку"
     )
 
 
@@ -154,22 +154,18 @@ def get_song() -> str:
     return song
 
 
-def add_song(playlist: list[str], song: str) -> list[str]:
+def add_song(playlist: list[str], song: str) -> None:
     if song in playlist:
         print("Пісня вже у плейлисті")
     else:
         playlist.append(song)
 
-    return playlist
 
-
-def remove_song(playlist: list[str], song: str) -> list[str]:
+def remove_song(playlist: list[str], song: str) -> None:
     if song not in playlist:
         print("Такої пісні у плейлисті немає")
     else:
         playlist.remove(song)
-
-    return playlist
 
 
 def find_songs(playlist: list[str], part: str) -> None:
@@ -178,7 +174,7 @@ def find_songs(playlist: list[str], part: str) -> None:
             print(f"Пісню знайдено! Назва -- {song}")
 
 
-def shuffle_playlist(playlist: list[str]) -> list[str]:
+def shuffle_playlist(playlist: list[str]) -> None:
     if playlist:
         random.shuffle(playlist)
         print("Плейлист перемішано")
@@ -186,7 +182,11 @@ def shuffle_playlist(playlist: list[str]) -> list[str]:
     else:
         print("Плейлист порожній")
 
-    return playlist
+
+# функція для завдання 5
+def show_alpha_order(playlist: list[str]) -> None:
+    playlist.sort()
+    print(f"Пісні в алфавітному порядку -- {playlist}  ")
 
 
 playlist = []
@@ -199,11 +199,11 @@ while True:
         show_playlist(playlist)
 
     elif choice == 2:
-        song = input("Введіть назву пісні для додавання -- ").lower()
+        song = get_song()
         add_song(playlist, song)
 
     elif choice == 3:
-        song = input("Введіть назву пісні для видалення --").lower()
+        song = get_song()
         remove_song(playlist, song)
 
     elif choice == 4:
@@ -217,5 +217,17 @@ while True:
         print("Програму закінчено!")
         break
 
+    # Завдання 5
+    #
+    #  Додайте до попереднього завдання опцію: показати
+    # плейлист в алфавітному порядку
+    #
+    #   Оригінальний порядок пісень в самому списку при
+    # цьому не повинен змінюватись
+    elif choice == 7:
+        show_alpha_order(playlist)
+
     else:
-        print("Не зрозуміла команда, спробуйте ще раз")
+        print("Невілома опція, спробуйте ще раз")
+
+# -----------------------------------------------------------------------------------
