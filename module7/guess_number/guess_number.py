@@ -1,6 +1,9 @@
 import os
 import random
 
+import module7.guess_number.src.config as config
+from module7.guess_number.src.hint import give_hint
+
 os.system("cls")
 
 # ВГАДАЙ ЧИСЛО
@@ -13,7 +16,7 @@ def get_target_number() -> int:
 
     :return: -- the generated number
     """
-    num = random.randint(1, 100)
+    num = random.randint(config.LOWER_NUM, config.UPPER_NUM)
     return num
 
 
@@ -33,32 +36,6 @@ def get_user_number() -> int:
             continue
 
         return int(num)
-
-
-def give_hint(traget_number: int, user_number: int) -> bool:
-    """
-    Compares the number from user with the number generated
-    by computer and says some hint (more or less)
-
-    also returns the result if the user guessed
-
-    :param target_number: int -- the number from computer
-
-    :param user_number: int -- the number from user
-
-    :return:
-        bool -- True or False, checks if the user guessed the word
-    """
-    if user_number > traget_number:
-        print("Less")
-        return False
-
-    elif user_number < traget_number:
-        print("More")
-        return False
-
-    else:
-        return True
 
 
 def main() -> None:
@@ -82,4 +59,5 @@ def main() -> None:
             break
 
 
-main()
+if __name__ == "__main__":
+    main()
