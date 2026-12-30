@@ -1,0 +1,3 @@
+SYMBOL_X = "X"
+SYMBOL_O = "O"
+NO_SYMBOL = " "
