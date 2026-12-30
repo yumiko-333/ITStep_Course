@@ -1,32 +1,8 @@
-import os
+from tic_tac_toe.main_folder.src.config import NO_SYMBOL, SYMBOL_O, SYMBOL_X
+from tic_tac_toe.main_folder.src.utils import create_board, display_board
 
-os.system("cls")
 
 # ХРЕСТИКИ НОЛИКИ
-
-
-def create_board() -> list[list[str]]:
-    """
-    Створює та повертає порожнє ігрове поле розміром 3x3.
-
-    :return: Порожнє ігрове поле.
-    """
-    board = [[" ", " ", " "], [" ", " ", " "], [" ", " ", " "]]
-    return board
-
-
-def display_board(board: list[list[str]]) -> None:
-    """
-    Виводить ігрове поле у зручному для перегляду форматі.
-
-    :param board: Ігрове поле для відображення.
-    :return: None
-    """
-    for row in board:
-        print(f"{row[0]}  | {row[1]} | {row[2]}")
-        print("---+---+---")
-
-
 def make_move(board: list[list[str]]) -> None:
     """
     Запитує у гравця координати клітинки та символ (X або O).
@@ -53,13 +29,13 @@ def make_move(board: list[list[str]]) -> None:
         row -= 1
         column -= 1
 
-        if board[row][column] != " ":
+        if board[row][column] != NO_SYMBOL:
             print("Клітинка зайнята")
 
         else:
             symbol = input("Поставте ваш символ (X or O): ").upper()
 
-            if symbol != "X" and symbol != "O":
+            if symbol != SYMBOL_X and symbol != SYMBOL_O:
                 print("Ви ввели неправильний символ")
 
             else:
@@ -76,7 +52,7 @@ def is_board_full(board: list[list[str]]) -> bool:
     """
     for row in board:
         for symbol in row:
-            if symbol == " ":
+            if symbol == NO_SYMBOL:
                 return False
 
     return True
@@ -93,7 +69,7 @@ def check_winner(board: list[list[str]]) -> str:
             або порожній рядок, якщо переможця немає.
     """
     for row in board:
-        if row[0] != " " and row[0] == row[1] and row[1] == row[2]:
+        if row[0] != NO_SYMBOL and row[0] == row[1] and row[1] == row[2]:
             print("Ви перемогли!")
 
             return row[0]
@@ -108,13 +84,19 @@ def check_winner(board: list[list[str]]) -> str:
 
             return board[0][column]
 
-    if board[0][0] != " " and board[0][0] == board[1][1] and board[1][1] == board[2][2]:
+    if (
+        board[0][0] != NO_SYMBOL
+        and board[0][0] == board[1][1]
+        and board[1][1] == board[2][2]
+    ):
         print("Ви перемогли!")
 
         return board[0][0]
 
     elif (
-        board[0][2] != " " and board[0][2] == board[1][1] and board[1][1] == board[2][0]
+        board[0][2] != NO_SYMBOL
+        and board[0][2] == board[1][1]
+        and board[1][1] == board[2][0]
     ):
         print("Ви перемогли!")
 
